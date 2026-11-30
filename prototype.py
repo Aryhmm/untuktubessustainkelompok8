@@ -118,7 +118,7 @@ else:
 volume_ruangan = luas * tinggi
 st.caption(f"Volume ruangan: {volume_ruangan:.2f} m³ (luas {luas} m² × tinggi {tinggi} m)")
 
-suhu_luar = st.number_input("Masukkan suhu outdoor (C):", min_value=0.0)
+# suhu_luar = st.number_input("Masukkan suhu outdoor (C):", min_value=0.0)
 pakai_batas = st.toggle("Masukkan jumlah AC terpasang")
 if pakai_batas:
     ac_terpasang = st.number_input("Jumlah AC terpasang di ruangan:", min_value=1, value=1, step=1)
