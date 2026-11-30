@@ -168,7 +168,7 @@ else:
     kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
 kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
 
-beban_ruang = volume * FAKTOR_RUANG * FAKTOR_PENGALI
+beban_ruang = volume_ruangan * FAKTOR_RUANG * FAKTOR_PENGALI
 beban_orang = jumlah_orang * BTU_PER_ORANG
 st.markdown("**Komposisi beban pendinginan**")
 st.bar_chart({"Sumber": ["Ruangan", "Orang"], "Beban (BTU/hr)": [beban_ruang, beban_orang]},
