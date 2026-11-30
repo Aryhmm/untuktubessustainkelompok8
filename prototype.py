@@ -30,7 +30,7 @@ FAKTOR_PENGALI = 37
 BTU_PER_ORANG = 600    
 BTU_PER_PK = 9000
 SUHU_SURVEI = 23
-SUHU_DEFAULT = (24, 27)
+SUHU_DEFAULT = (23, 26)
 
 
 with st.sidebar:
@@ -158,8 +158,18 @@ else:
     beban = hitung_beban_pendinginan(volume_ruangan, jumlah_orang)
     jumlah_ac = hitung_jumlah_ac(beban, daya_ac, ac_terpasang)
 
-    kol1, kol2, kol3 = st.columns(3)
-    kol1.metric("Beban pendinginan", f"{format_angka(beban)} BTU/hr")
-    kol2.metric("AC yang dinyalakan", f"{jumlah_ac} unit")
-    kol3.metric("Setpoint", f"{setpoint} °C")
+kol1, kol2, kol3 = st.columns(3)
+kol1.metric("🔥 Beban pendinginan (BTU/hr)", format_angka(beban), border=True)
+if ac_terpasang:
+    ac_mati = ac_terpasang - jumlah_ac
+    kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit",
+                delta=f"-{ac_mati} unit dimatikan", delta_color="inverse", border=True)
+else:
+    kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
+kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
 
+beban_ruang = volume * FAKTOR_RUANG * FAKTOR_PENGALI
+beban_orang = jumlah_orang * BTU_PER_ORANG
+st.markdown("**Komposisi beban pendinginan**")
+st.bar_chart({"Sumber": ["Ruangan", "Orang"], "Beban (BTU/hr)": [beban_ruang, beban_orang]},
+             x="Sumber", y="Beban (BTU/hr)")
