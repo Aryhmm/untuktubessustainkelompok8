@@ -166,5 +166,5 @@ else:
         delta=f"-{ac_mati} unit dimatikan", delta_color="inverse", border=True)
     else:
         kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
-        kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
+    kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
 
