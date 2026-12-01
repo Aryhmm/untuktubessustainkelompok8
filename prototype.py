@@ -89,7 +89,7 @@ if "hasil" in st.session_state:
 else:
     st.image(image, caption="Foto asli", use_container_width=True)
 
-TINGGI_PLAFON = 4
+TINGGI_PLAFON = 3
 OPSI_MANUAL = "Input manual"
 
 def tampilkan_pilihan(kode):
