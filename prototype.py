@@ -158,13 +158,13 @@ else:
     beban = hitung_beban_pendinginan(volume_ruangan, jumlah_orang)
     jumlah_ac = hitung_jumlah_ac(beban, daya_ac, ac_terpasang)
 
-kol1, kol2, kol3 = st.columns(3)
-kol1.metric("🔥 Beban pendinginan (BTU/hr)", format_angka(beban), border=True)
-if ac_terpasang:
-    ac_mati = ac_terpasang - jumlah_ac
-    kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit",
-                delta=f"-{ac_mati} unit dimatikan", delta_color="inverse", border=True)
-else:
-    kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
-kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
+    kol1, kol2, kol3 = st.columns(3)
+    kol1.metric("🔥 Beban pendinginan (BTU/hr)", format_angka(beban), border=True)
+    if ac_terpasang:
+        ac_mati = ac_terpasang - jumlah_ac
+        kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit",
+        delta=f"-{ac_mati} unit dimatikan", delta_color="inverse", border=True)
+    else:
+        kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
+        kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
 
