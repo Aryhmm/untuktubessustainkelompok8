@@ -25,9 +25,9 @@ luas_ruang = {
     "K2.9656": 172.87,
 }
 
-FAKTOR_RUANG = 6       
-FAKTOR_PENGALI = 37    
-BTU_PER_ORANG = 600    
+FAKTOR_RUANG = 6
+FAKTOR_PENGALI = 37
+BTU_PER_ORANG = 600
 BTU_PER_PK = 9000
 SUHU_SURVEI = 23
 SUHU_DEFAULT = (23, 26)
@@ -89,15 +89,14 @@ if "hasil" in st.session_state:
 else:
     st.image(image, caption="Foto asli", use_container_width=True)
 
-TINGGI_PLAFON = 3
+TINGGI_PLAFON_DEFAULT = 3.0
 OPSI_MANUAL = "Input manual"
 
 def tampilkan_pilihan(kode):
     if kode == OPSI_MANUAL:
         return kode
     else:
-        volume = luas_ruang[kode] * TINGGI_PLAFON
-        return f"{kode} ({volume:.2f} m³)"
+        return f"{kode} ({luas_ruang[kode]:.2f} m²)"
 
 pilihan = st.selectbox(
     "Pilih ruangan",
@@ -105,15 +104,21 @@ pilihan = st.selectbox(
     format_func=tampilkan_pilihan,
 )
 
-if pilihan == OPSI_MANUAL:
-    kolom_luas, kolom_tinggi = st.columns(2)
-    with kolom_luas:
+kolom_luas, kolom_tinggi = st.columns(2)
+with kolom_luas:
+    if pilihan == OPSI_MANUAL:
         luas = st.number_input("Luas ruangan (m²):", min_value=0.0, step=1.0)
-    with kolom_tinggi:
-        tinggi = st.number_input("Tinggi ruangan (m):", min_value=0.0, value=float(TINGGI_PLAFON), step=0.1)
-else:
-    luas = luas_ruang[pilihan]
-    tinggi = TINGGI_PLAFON
+    else:
+        luas = luas_ruang[pilihan]
+        st.number_input("Luas ruangan (m²):", value=luas, disabled=True)
+with kolom_tinggi:
+    tinggi = st.number_input(
+        "Tinggi plafon (m):",
+        min_value=0.5,
+        value=TINGGI_PLAFON_DEFAULT,
+        step=0.1,
+        key="tinggi_plafon",
+    )
 
 volume_ruangan = luas * tinggi
 st.caption(f"Volume ruangan: {volume_ruangan:.2f} m³ (luas {luas} m² × tinggi {tinggi} m)")
@@ -167,4 +172,3 @@ else:
     else:
         kol2.metric("❄️ AC yang dinyalakan", f"{jumlah_ac} unit", border=True)
     kol3.metric("🌡️ Setpoint", f"{setpoint} °C", border=True)
-
